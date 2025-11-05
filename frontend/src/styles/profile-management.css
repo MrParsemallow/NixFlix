@@ -1,0 +1,594 @@
+/* Profile Management Styles */
+.profile-management {
+    min-height: 100vh;
+    background-color: #000;
+    color: #fff;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    background: rgba(0, 0, 0, 0.8);
+    flex-shrink: 0;
+}
+
+.profile-header .logo {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #eab308;
+    margin: 0;
+}
+
+.manage-btn {
+    background: none;
+    border: 1px solid #eab308;
+    color: #eab308;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.manage-btn:hover {
+    background: #eab308;
+    color: #000;
+    transform: translateY(-1px);
+}
+
+/* Main Content */
+.profile-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    min-height: 0;
+}
+
+.profile-content {
+    text-align: center;
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.profile-title {
+    font-size: 3rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #fff;
+    line-height: 1.2;
+}
+
+.profile-subtitle {
+    font-size: 1.125rem;
+    color: #a1a1aa;
+    margin-bottom: 3rem;
+    line-height: 1.4;
+}
+
+/* Profiles Grid */
+.profiles-grid {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 2rem;
+    overflow-x: auto;
+    flex-wrap: nowrap; /* Prevent wrapping */
+    padding-bottom: 1rem;
+}
+
+.profile-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    padding: 1rem;
+    border-radius: 8px;
+    flex-shrink: 0;
+    position: relative;
+    overflow: visible;
+}
+
+.profile-item:hover:not(.managing) {
+    transform: scale(1.05);
+}
+
+.profile-item.managing {
+    cursor: default;
+}
+
+/* Profile Avatar Container */
+.profile-avatar-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #fff;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.profile-avatar-content {
+    font-size: 2.5rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+/* Delete Button */
+.delete-btn1 {
+    position: absolute;
+    top: -8px;
+    right: -15px;
+    height: 36px;
+    background-color: #dc2626;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 0 2px #000;
+    color: white; /* <-- ensure icon is visible */
+    font-size: 18px; /* fallback for SVG sizing */
+}
+
+.delete-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor; /* ensures icon takes the white */
+    stroke: currentColor;
+}
+
+.delete-btn1:hover {
+    background: #b91c1c;
+    transform: scale(1.1);
+}
+
+
+
+/* Add Profile */
+.add-profile .profile-avatar {
+    background: none;
+    border: 2px dashed #404040;
+    color: #404040;
+}
+
+.add-avatar {
+    background: none !important;
+    border: 2px dashed #404040 !important;
+    color: #404040 !important;
+}
+
+.add-profile:hover .add-avatar {
+    border-color: #eab308;
+    color: #eab308;
+}
+
+/* Profile Name */
+.profile-name {
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: #fff;
+    transition: color 0.3s ease;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.profile-item:hover .profile-name {
+    color: #eab308;
+}
+
+.add-profile .profile-name {
+    color: #a1a1aa;
+}
+
+.add-profile:hover .profile-name {
+    color: #eab308;
+}
+
+/* Kids Badge */
+.kids-badge {
+    background: #eab308;
+    color: #000;
+    font-size: 0.625rem;
+    font-weight: 700;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 0.25rem;
+}
+
+/* Profile Info */
+.profile-info {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.profile-info p {
+    color: #a1a1aa;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* Footer */
+.profile-footer {
+    text-align: center;
+    padding: 2rem;
+    color: #a1a1aa;
+    font-size: 0.875rem;
+    flex-shrink: 0;
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+}
+
+.create-modal,
+.delete-modal {
+    background: linear-gradient(145deg, #1a1a1a 0%, #1f1f1f 100%);
+    border-radius: 16px;
+    border: 1px solid #333;
+    max-width: 500px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem;
+    border-bottom: 1px solid #333;
+}
+
+.modal-header h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+}
+
+.close-btn {
+    background: transparent;
+    border: none;
+    color: #a1a1aa;
+    cursor: pointer;
+    padding: 0.75rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+    background: #2a2a2a;
+    color: #fff;
+}
+
+.modal-content {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Avatar Preview */
+.avatar-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.preview-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #fff;
+    border: 3px solid rgba(234, 179, 8, 0.3);
+}
+
+.change-avatar-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    border: 1px solid #eab308;
+    color: #eab308;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.875rem;
+    transition: all 0.3s ease;
+}
+
+.change-avatar-btn:hover {
+    background: #eab308;
+    color: #000;
+}
+
+/* Form Section */
+.form-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.form-group input[type="text"] {
+    background: #2a2a2a;
+    border: 1px solid #404040;
+    border-radius: 6px;
+    padding: 0.75rem;
+    color: #fff;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input[type="text"]:focus {
+    outline: none;
+    border-color: #eab308;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #eab308;
+}
+
+.form-description {
+    font-size: 0.75rem;
+    color: #a1a1aa;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Avatar Grid */
+.avatar-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+}
+
+.avatar-option {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.5rem;
+    border: 2px solid transparent;
+    color: #fff;
+}
+
+.avatar-option:hover {
+    transform: scale(1.1);
+    border-color: #eab308;
+}
+
+.avatar-option.selected {
+    border-color: #eab308;
+    box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.3);
+}
+
+/* Modal Actions */
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding: 2rem;
+    border-top: 1px solid #333;
+}
+
+.cancel-btn,
+.create-btn,
+.delete-confirm-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    font-size: 0.875rem;
+}
+
+.cancel-btn {
+    background: transparent;
+    color: #a1a1aa;
+    border: 1px solid #404040;
+}
+
+.cancel-btn:hover {
+    background: #1f1f1f;
+    color: #fff;
+}
+
+.create-btn {
+    background: #10b981;
+    color: #fff;
+}
+
+.create-btn:hover:not(:disabled) {
+    background: #059669;
+    transform: translateY(-1px);
+}
+
+.create-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.delete-confirm-btn {
+    background: #dc2626;
+    color: #fff;
+}
+
+.delete-confirm-btn:hover {
+    background: #b91c1c;
+    transform: translateY(-1px);
+}
+
+.warning-text {
+    color: #dc2626;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .profile-header {
+        padding: 1rem 1.5rem;
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    .profile-main {
+        padding: 1rem;
+    }
+
+    .profile-title {
+        font-size: 2rem;
+    }
+
+    .profiles-grid {
+        gap: 1.5rem;
+        max-width: 400px;
+    }
+
+    .profile-avatar {
+        width: 90px;
+        height: 90px;
+        font-size: 2rem;
+    }
+
+    .profile-avatar-content {
+        font-size: 2rem;
+    }
+
+    .modal-content {
+        padding: 1.5rem;
+    }
+
+    .avatar-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .modal-actions {
+        flex-direction: column;
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-header {
+        padding: 1rem;
+    }
+
+    .profile-title {
+        font-size: 1.75rem;
+    }
+
+    .profiles-grid {
+        gap: 1rem;
+        max-width: 320px;
+    }
+
+    .profile-avatar {
+        width: 70px;
+        height: 70px;
+        font-size: 1.5rem;
+    }
+
+    .profile-avatar-content {
+        font-size: 1.5rem;
+    }
+
+    .delete-btn{
+        width: 24px;
+        height: 24px;
+    }
+
+    .avatar-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .avatar-option {
+        width: 50px;
+        height: 50px;
+        font-size: 1.25rem;
+    }
+}
